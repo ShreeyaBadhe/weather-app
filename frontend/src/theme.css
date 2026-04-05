@@ -1,0 +1,109 @@
+/* ===== Page background ===== */
+.app-root {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Layer to ensure text is readable on photos */
+.app-overlay {
+  backdrop-filter: saturate(120%) blur(0px);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.15));
+  min-height: 100vh;
+}
+
+/* ===== Design tokens ===== */
+:root {
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text: #0f172a;   /* slate-900 */
+  --muted: #555;
+}
+[data-theme="dark"] {
+  --card-bg: rgba(17, 24, 39, 0.68);   /* near-slate-900 */
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #e5e7eb;   /* gray-200 */
+  --muted: #cbd5e1;  /* slate-300 */
+}
+
+/* ===== Glass card ===== */
+.card {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+
+/* Small variants & helpers */
+.card--compact { padding: 10px; }
+.card-scroll  { max-height: 280px; overflow: auto; }
+
+/* ===== Table on glass ===== */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 6px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+[data-theme="dark"] .table th,
+[data-theme="dark"] .table td { border-bottom: 1px solid rgba(255,255,255,0.12); }
+
+/* ===== Basic text ===== */
+body, .app-root, .app-overlay { color: var(--text); }
+.muted { color: var(--muted); }
+
+/* ===== Layout shell & grid ===== */
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: ui-sans-serif, system-ui;
+}
+
+/* 12-col grid: hero full width, then 7/5 split */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  grid-template-areas:
+    "header header header header header header header header header header header header"
+    "hero   hero   hero   hero   hero   hero   hero   hero   hero   hero   hero   hero"
+    "left   left   left   left   left   left   left   right  right  right  right  right";
+}
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "hero"
+      "left"
+      "right";
+  }
+}
+
+.header { grid-area: header; }
+.hero   { grid-area: hero; }
+.left   { grid-area: left;  display: grid; gap: 16px; }
+.right  { grid-area: right; display: grid; gap: 16px; }
+
+/* ===== Hero card tweaks ===== */
+.hero.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.72));
+}
+
+.hero-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.big-temp   { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.hero-sub   { margin-top: 4px; color: #556; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip  {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #d9d9d9;
+  background: rgba(255,255,255,.9);
+  font-size: 13px;
+}
+
+/* Little section headers inside cards */
+.card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
